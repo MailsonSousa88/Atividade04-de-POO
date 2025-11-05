@@ -1,0 +1,25 @@
+# script para criar um favicon.ico simples (gera favicon.ico no diretório atual)
+# execute: python create_favicon.py
+from PIL import Image, ImageDraw, ImageFont
+
+size = (64, 64)
+img = Image.new("RGBA", size, (0, 0, 0, 0))
+draw = ImageDraw.Draw(img)
+
+# fundo circular
+draw.ellipse((4, 4, 60, 60), fill=(30, 144, 255, 255))
+
+# letra central (troque "M" pela letra desejada)
+letter = "M"
+try:
+    font = ImageFont.truetype("arial.ttf", 36)
+except Exception:
+    font = ImageFont.load_default()
+
+w, h = draw.textsize(letter, font=font)
+draw.text(((size[0] - w) / 2, (size[1] - h) / 2), letter, font=font, fill=(255, 255, 255, 255))
+
+# salva favicon com múltiplos tamanhos
+img.save("favicon.ico", format="ICO", sizes=[(16,16), (32,32), (48,48), (64,64)])
+
+print("favicon.ico criado com sucesso.")

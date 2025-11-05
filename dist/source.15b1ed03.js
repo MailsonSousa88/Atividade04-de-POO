@@ -716,7 +716,7 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 },{}],"eGa6Y":[function(require,module,exports,__globalThis) {
 // index.ts
 var _aplicacao = require("./biblioteca/aplicacao");
-const app = new (0, _aplicacao.Aplicacao)();
+let app = new (0, _aplicacao.Aplicacao)();
 app.iniciar();
 
 },{"./biblioteca/aplicacao":"gVV7A"}],"gVV7A":[function(require,module,exports,__globalThis) {
@@ -750,14 +750,53 @@ class Aplicacao {
                         let anoTexto = this.io.pedirTexto("Ano de publica\xe7\xe3o:")?.trim() || "";
                         let ano = Number(anoTexto);
                         let paginas = Number(this.io.pedirTexto("N\xfamero de p\xe1ginas:"));
+                        //Verifica se existe titulo e autor
                         if (!titulo || !autor) {
                             alert("T\xedtulo e autor s\xe3o obrigat\xf3rios!");
                             break;
                         }
+                        //verifica se o titulo é valido
+                        if (titulo === '') {
+                            alert("Digite um t\xedtulo v\xe1lido, tente novamente!");
+                            break;
+                        }
+                        //verifica se o titulo tem numeros, se sim não pode
+                        let temNumeroTitulo = false;
+                        for(let i = 0; i < titulo.length; i++){
+                            let caractere = titulo[i];
+                            if (!isNaN(Number(caractere))) {
+                                temNumeroTitulo = true;
+                                break;
+                            }
+                        }
+                        if (temNumeroTitulo) {
+                            alert("O campo titulo n\xe3o pode conter n\xfameros, tente novamente!");
+                            break;
+                        }
+                        //verifica se o autor é valido
+                        if (autor === '') {
+                            alert("Digite um autor v\xe1lido, tente novamente!");
+                            break;
+                        }
+                        //verifica se o autor tem numeros, se sim não pode
+                        let temNumeroAutor = false;
+                        for(let i = 0; i < autor.length; i++){
+                            let caractere = autor[i];
+                            if (!isNaN(Number(caractere))) {
+                                temNumeroAutor = true;
+                                break;
+                            }
+                        }
+                        if (temNumeroAutor) {
+                            alert("O campo autor n\xe3o pode conter n\xfameros, tente novamente!");
+                            break;
+                        }
+                        //verifica se o ano possui 4 augarismos se sim ok se não, não pode
                         if (anoTexto.length > 4 || anoTexto.length < 4) {
                             alert("O ano deve ter no m\xe1ximo 4 algarismos, tente novamente!");
                             break;
                         }
+                        //verifica se ano e paginas são numeros e se não são zero ou numeros negativos
                         if (isNaN(ano) || isNaN(paginas) || ano <= 0 || paginas <= 0) {
                             alert("Digite apenas n\xfameros v\xe1lidos(inteiros) para ano e p\xe1ginas, tente novamente!");
                             break;
